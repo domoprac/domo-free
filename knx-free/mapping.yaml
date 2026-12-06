@@ -1,0 +1,106 @@
+# Mapeo de la especificación común a objetos KNX.
+# Se puede editar sin tocar el código: añadir objetos, cambiar DPT o etiquetas.
+#
+# - categories: grupo principal (0-31) y nombre por defecto de cada categoría.
+#   El nombre se sustituye por project.knx.main_groups de la especificación si existe.
+# - types: por tipo de función, su categoría y los objetos de comunicación que genera.
+#   Cada objeto tiene key (identificador para sobrescribir DPT con x-knx.dpt),
+#   label (texto en el nombre de la dirección de grupo) y dpt ("principal.subtipo").
+#   when (opcional) condiciona el objeto a una opción de la función:
+#     { option: slat_control, is: true }   o   { option: mode, in: [heating, both] }
+
+categories:
+  lighting: { main: 0, name: Iluminación }
+  blinds:   { main: 1, name: Persianas }
+  hvac:     { main: 2, name: Climatización }
+  sensors:  { main: 3, name: Sensores }
+  energy:   { main: 4, name: Energía }
+  alarm:    { main: 5, name: Seguridad }
+  generic:  { main: 6, name: Genérico }
+  scenes:   { main: 7, name: Escenas }
+
+types:
+  light_switch:
+    category: lighting
+    objects:
+      - { key: switch,        label: Conmutar,       dpt: "1.001" }
+      - { key: status,        label: Estado,         dpt: "1.001" }
+
+  light_dimmer:
+    category: lighting
+    objects:
+      - { key: switch,        label: Conmutar,             dpt: "1.001" }
+      - { key: dim,           label: Regular relativo,     dpt: "3.007" }
+      - { key: value,         label: Valor de brillo,      dpt: "5.001" }
+      - { key: status_switch, label: Estado on/off,        dpt: "1.001" }
+      - { key: status_value,  label: Estado de brillo,     dpt: "5.001" }
+
+  light_rgbw:
+    category: lighting
+    objects:
+      - { key: switch,        label: Conmutar,       dpt: "1.001" }
+      - { key: color,         label: Color RGB,      dpt: "232.600" }
+      - { key: brightness,    label: Brillo,         dpt: "5.001" }
+      - { key: status,        label: Estado,         dpt: "1.001" }
+
+  blinds:
+    category: blinds
+    objects:
+      - { key: move,            label: Subir/Bajar,          dpt: "1.008" }
+      - { key: stop,            label: Parar/Paso,           dpt: "1.007" }
+      - { key: position,        label: Posición,             dpt: "5.001" }
+      - { key: status_position, label: Estado de posición,   dpt: "5.001" }
+      - { key: slat,            label: Posición lamas,       dpt: "5.001", when: { option: slat_control, is: true } }
+      - { key: status_slat,     label: Estado de lamas,      dpt: "5.001", when: { option: slat_control, is: true } }
+
+  hvac_zone:
+    category: hvac
+    objects:
+      - { key: temperature,   label: Temperatura actual,     dpt: "9.001" }
+      - { key: setpoint,      label: Consigna,               dpt: "9.001" }
+      - { key: mode,          label: Modo HVAC,              dpt: "20.102" }
+      - { key: valve_heat,    label: Válvula calefacción,    dpt: "5.001", when: { option: mode, in: [heating, both] } }
+      - { key: valve_cool,    label: Válvula refrigeración,  dpt: "5.001", when: { option: mode, in: [cooling, both] } }
+
+  presence:
+    category: sensors
+    objects:
+      - { key: presence,      label: Presencia,      dpt: "1.018" }
+
+  window_contact:
+    category: sensors
+    objects:
+      - { key: state,         label: Estado ventana, dpt: "1.019" }
+
+  door_contact:
+    category: sensors
+    objects:
+      - { key: state,         label: Estado puerta,  dpt: "1.019" }
+
+  energy_meter:
+    category: energy
+    objects:
+      - { key: power,         label: Potencia,       dpt: "14.056" }
+      - { key: energy,        label: Energía,        dpt: "13.013" }
+
+  alarm_zone:
+    category: alarm
+    objects:
+      - { key: alarm,         label: Alarma,         dpt: "1.005" }
+      - { key: arm,           label: Armar/Desarmar, dpt: "1.001" }
+
+  generic_switch:
+    category: generic
+    objects:
+      - { key: switch,        label: Conmutar,       dpt: "1.001" }
+
+  generic_value:
+    category: generic
+    objects:
+      - { key: value,         label: Valor,          dpt: "9.001" }
+
+# Las escenas generan una dirección de grupo cada una (control de escena).
+scene:
+  category: scenes
+  dpt: "18.001"
+  max_scenes: 64

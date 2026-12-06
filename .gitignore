@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.knxproj
+*.Loxone
+__pycache__/
+.pytest_cache/

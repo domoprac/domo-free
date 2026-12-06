@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GroupAddress-Export xmlns="http://knx.org/xml/ga-export/01">
+  <GroupRange Name="Iluminación" RangeStart="0" RangeEnd="2047">
+    <GroupRange Name="Planta baja" RangeStart="0" RangeEnd="255">
+      <GroupAddress Name="Salón Luz de techo - Conmutar" Address="0/0/0" Description="salon_luz_techo" DPTs="DPST-1-1" />
+      <GroupAddress Name="Salón Luz de techo - Regular relativo" Address="0/0/1" Description="salon_luz_techo" DPTs="DPST-3-7" />
+      <GroupAddress Name="Salón Luz de techo - Valor de brillo" Address="0/0/2" Description="salon_luz_techo" DPTs="DPST-5-1" />
+      <GroupAddress Name="Salón Luz de techo - Estado on/off" Address="0/0/3" Description="salon_luz_techo" DPTs="DPST-1-1" />
+      <GroupAddress Name="Salón Luz de techo - Estado de brillo" Address="0/0/4" Description="salon_luz_techo" DPTs="DPST-5-1" />
+    </GroupRange>
+  </GroupRange>
+  <GroupRange Name="Persianas" RangeStart="2048" RangeEnd="4095">
+    <GroupRange Name="Planta baja" RangeStart="2048" RangeEnd="2303">
+      <GroupAddress Name="Salón Persiana ventanal - Subir/Bajar" Address="1/0/0" Description="salon_persiana" DPTs="DPST-1-8" />
+      <GroupAddress Name="Salón Persiana ventanal - Parar/Paso" Address="1/0/1" Description="salon_persiana" DPTs="DPST-1-7" />
+      <GroupAddress Name="Salón Persiana ventanal - Posición" Address="1/0/2" Description="salon_persiana" DPTs="DPST-5-1" />
+      <GroupAddress Name="Salón Persiana ventanal - Estado de posición" Address="1/0/3" Description="salon_persiana" DPTs="DPST-5-1" />
+    </GroupRange>
+  </GroupRange>
+  <GroupRange Name="Climatización" RangeStart="4096" RangeEnd="6143">
+    <GroupRange Name="Planta alta" RangeStart="4352" RangeEnd="4607">
+      <GroupAddress Name="Dormitorio principal Termostato dormitorio - Temperatura actual" Address="2/1/0" Description="dormitorio1_clima" DPTs="DPST-9-1" />
+      <GroupAddress Name="Dormitorio principal Termostato dormitorio - Consigna" Address="2/1/1" Description="dormitorio1_clima" DPTs="DPST-9-1" />
+      <GroupAddress Name="Dormitorio principal Termostato dormitorio - Modo HVAC" Address="2/1/2" Description="dormitorio1_clima" DPTs="DPST-20-102" />
+      <GroupAddress Name="Dormitorio principal Termostato dormitorio - Válvula calefacción" Address="2/1/3" Description="dormitorio1_clima" DPTs="DPST-5-1" />
+    </GroupRange>
+  </GroupRange>
+  <GroupRange Name="Escenas" RangeStart="14336" RangeEnd="16383">
+    <GroupRange Name="General" RangeStart="14336" RangeEnd="14591">
+      <GroupAddress Name="Escena Ver la tele" Address="7/0/0" Description="scene:ver_tele" DPTs="DPST-18-1" />
+    </GroupRange>
+  </GroupRange>
+</GroupAddress-Export>

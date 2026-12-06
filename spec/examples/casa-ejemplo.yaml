@@ -1,0 +1,77 @@
+spec_version: "0.1"
+
+project:
+  name: Casa ejemplo
+  client: Cliente de prueba
+  version: 0.1.0
+  language: es
+  targets: [knx, loxone]
+  knx:
+    ets_version: "5.5"
+    ga_levels: 3
+    main_groups:
+      "0": Iluminación
+      "1": Persianas
+      "2": Climatización
+  loxone:
+    config_min_version: "17.3"
+    miniserver: unknown
+
+rooms:
+  - id: salon
+    name: Salón
+    floor: Planta baja
+  - id: dormitorio1
+    name: Dormitorio principal
+    floor: Planta alta
+
+functions:
+  - id: salon_luz_techo
+    room: salon
+    type: light_dimmer
+    name: Luz de techo
+    need: "Quiero poder bajar la luz del salón para ver la tele."
+    behavior: "Pulsación corta enciende o apaga; pulsación larga regula."
+    acceptance:
+      - "Regula de forma continua entre el mínimo y el 100 %."
+      - "Recuerda el último nivel al encender."
+    inputs:
+      - role: pulsador
+        notes: "Pulsador junto a la puerta"
+    outputs:
+      - role: actuador
+        channel: A1
+    options:
+      min_level_pct: 10
+      soft_on_s: 1
+
+  - id: salon_persiana
+    room: salon
+    type: blinds
+    name: Persiana ventanal
+    need: "Que baje sola cuando da el sol fuerte por la tarde."
+    behavior: "Subida y bajada manual; bajada automática por radiación solar."
+    acceptance:
+      - "Se detiene al recibir una nueva pulsación durante el recorrido."
+    options:
+      travel_time_s: 38
+      slat_control: false
+
+  - id: dormitorio1_clima
+    room: dormitorio1
+    type: hvac_zone
+    name: Termostato dormitorio
+    need: "Noches frescas, 19 grados para dormir."
+    options:
+      setpoint_default_c: 19
+      mode: heating
+
+scenes:
+  - id: ver_tele
+    name: Ver la tele
+    need: "Un botón que deje el salón listo para la película."
+    actions:
+      - function: salon_luz_techo
+        value: 20
+      - function: salon_persiana
+        value: 100

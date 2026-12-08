@@ -7,13 +7,13 @@ Un solo repositorio, un componente por sistema:
 | Componente | Sistema | Estado |
 |---|---|---|
 | [`spec/`](spec/) | Especificación común (esquema, ejemplo, validador) | Fase 1 hecha, pendiente de revisión |
-| [`knx-free/`](knx-free/) | KNX: direcciones de grupo para ETS 5.5 (hecho) y acceso al bus con hardware independiente (Calimero, pendiente) | Fase 2 hecha, pendiente de revisión |
+| [`knx-free/`](knx-free/) | KNX: direcciones de grupo para ETS 5.x (hecho, probado con 5.7.7) y acceso al bus con hardware independiente (Calimero, pendiente) | Fase 2a hecha |
 | [`loxone-free/`](loxone-free/) | Loxone: la IA programa en Config o entrega pasos guiados para quien no es profesional | Planificado |
 
 ## Idea
 
 ```
-necesidad del cliente ──► spec/ (YAML validado) ──┬──► knx-free    ──► ETS 5.5 / bus KNX
+necesidad del cliente ──► spec/ (YAML validado) ──┬──► knx-free    ──► ETS 5.x / bus KNX
                                                   └──► loxone-free ──► Loxone Config / Miniserver
 ```
 
@@ -37,7 +37,7 @@ Cada fase termina con una revisión antes de pasar a la siguiente.
 | Fase | Contenido | Estado |
 |---|---|---|
 | 1 | Esquema de especificación común, ejemplo y validador | **Hecha (pendiente de revisión)** |
-| 2a | `knx-free`: direcciones de grupo en XML/CSV importable en ETS | **Hecha (pendiente de revisión)** |
+| 2a | `knx-free`: direcciones de grupo en XML/CSV importable en ETS | **Hecha, XML probado con ETS 5.7.7** |
 | 2b | `loxone-free`: secuencia guiada de pasos (dispositivos, bloques, conexiones y comprobaciones) | Pendiente |
 | 3 | Aplicación sobre sistemas reales: bus KNX con Calimero, y MCP existentes (ETS, Loxone Config MCP), siempre con simulación y revisión previas | Pendiente |
 

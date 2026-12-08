@@ -1,8 +1,8 @@
 # KNX-free
 
-Componente KNX de Domo-free. Toma una especificación de `spec/` y genera las **direcciones de grupo** para ETS 5.5.
+Componente KNX de Domo-free. Toma una especificación de `spec/` y genera las **direcciones de grupo** para ETS 5.x.
 
-> Estado: **Fase 2 hecha (pendiente de revisión)**. Genera ficheros de importación. Aún no habla con el bus ni con dispositivos.
+> Estado: **Fase 2a hecha y probada con ETS 5.7.7**. Genera ficheros de importación. Aún no habla con el bus ni con dispositivos.
 
 ## Uso
 
@@ -16,13 +16,13 @@ Salida en `out/`:
 
 | Fichero | Para qué |
 |---|---|
-| `group_addresses.xml` | Importación en ETS (formato XML de direcciones de grupo). **Es el formato recomendado.** |
-| `group_addresses.csv` | Alternativa en CSV. Su disposición de columnas está reconstruida a partir de documentación y foros, y es la menos probada. |
+| `group_addresses.xml` | Importación en ETS (formato XML de direcciones de grupo). **Es el formato recomendado y el único probado.** |
+| `group_addresses.csv` | Alternativa en CSV. **No está probado en ETS**: su disposición de columnas está reconstruida a partir de documentación y foros. |
 | `objects.md` | Tabla para revisar antes de importar: dirección, nombre, DPT, función, número de escena y necesidad del cliente. |
 
 En `examples/casa-ejemplo/` hay una salida ya generada.
 
-## Importar en ETS 5.5
+## Importar en ETS 5.x
 
 1. Crea un **proyecto nuevo y vacío** (o una copia del real).
 2. En la vista de direcciones de grupo, usa la opción de importar y elige `group_addresses.xml`.
@@ -34,7 +34,7 @@ En `examples/casa-ejemplo/` hay una salida ya generada.
 |---|---|---|
 | Principal | Categoría de la función (iluminación, persianas, climatización, sensores, energía, seguridad, genérico, escenas) | 0-31 |
 | Medio | Planta de la estancia, en orden de aparición | 8 plantas |
-| Sub | Contador por grupo principal y medio | 0-255 |
+| Sub | Contador por grupo principal y medio (en `0/0` empieza en 1: la dirección `0/0/0` está reservada en KNX y ETS la rechaza) | 0-255 |
 
 Cualquiera se puede forzar por función con `x-knx.main_group` y `x-knx.middle_group`. El nombre de cada grupo principal sale de `project.knx.main_groups` si existe. Si algo no cabe, el generador falla con un mensaje claro en lugar de repartir mal.
 
@@ -46,7 +46,8 @@ Las escenas generan una dirección cada una (DPT 18.001) y reciben un número de
 
 ## Límites actuales
 
-- **No he podido probar la importación en un ETS real.** El XML sigue el formato documentado por KNX y se valida estructuralmente en los tests, pero la prueba definitiva es importarlo en ETS 5.5. Si algo falla, pega el mensaje de error y se ajusta.
+- **Probado:** `group_addresses.xml` del ejemplo se importa sin errores en ETS 5.7.7 (14 direcciones, nombres con acentos correctos, tipos de dato asignados, por ejemplo 1.001 y 5.001). No se ha probado en otras versiones de ETS ni con el CSV.
+- ETS rechaza la dirección `0/0/0` (reservada) y los rangos que empiezan en 0; el generador ya lo evita.
 - El generador crea **direcciones de grupo, no asignaciones a dispositivos**. Enlazar objetos de comunicación con direcciones sigue siendo trabajo en ETS.
 - Los DPT por defecto son una propuesta razonable, no una verdad universal: revisa que coincidan con los dispositivos reales.
 

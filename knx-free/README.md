@@ -34,7 +34,7 @@ En `examples/casa-ejemplo/` hay una salida ya generada.
 |---|---|---|
 | Principal | Categoría de la función (iluminación, persianas, climatización, sensores, energía, seguridad, genérico, escenas) | 0-31 |
 | Medio | Planta de la estancia, en orden de aparición | 8 plantas |
-| Sub | Contador por grupo principal y medio | 0-255 |
+| Sub | Contador por grupo principal y medio (en `0/0` empieza en 1: la dirección `0/0/0` está reservada en KNX y ETS la rechaza) | 0-255 |
 
 Cualquiera se puede forzar por función con `x-knx.main_group` y `x-knx.middle_group`. El nombre de cada grupo principal sale de `project.knx.main_groups` si existe. Si algo no cabe, el generador falla con un mensaje claro en lugar de repartir mal.
 

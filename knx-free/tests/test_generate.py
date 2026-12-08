@@ -37,7 +37,7 @@ def test_example_counts_and_addresses(spec, mapping):
     assert len(gas) == 14
     addresses = [g.address for g in gas]
     assert len(addresses) == len(set(addresses)), "direcciones duplicadas"
-    assert addresses[0] == "0/0/0"                      # salón, planta baja
+    assert addresses[0] == "0/0/1"                      # 0/0/0 está reservada en KNX
     assert "2/1/0" in addresses                         # dormitorio, planta alta
     assert main_names[0] == "Iluminación"               # nombre tomado de la especificación
     assert main_names[7] == "Escenas"                   # nombre por defecto
@@ -71,10 +71,11 @@ def test_xml_structure_and_ranges(spec, mapping):
 
     for main_el in root.findall("ga:GroupRange", NS):
         start, end = int(main_el.get("RangeStart")), int(main_el.get("RangeEnd"))
-        assert end - start == 2047
+        assert start >= 1, "ETS rechaza rangos que empiezan en 0"
+        assert end % 2048 == 2047
         for mid_el in main_el.findall("ga:GroupRange", NS):
             mstart, mend = int(mid_el.get("RangeStart")), int(mid_el.get("RangeEnd"))
-            assert start <= mstart and mend <= end and mend - mstart == 255
+            assert mstart >= 1 and start <= mstart and mend <= end and mend % 256 == 255
             for ga in mid_el.findall("ga:GroupAddress", NS):
                 main, middle, sub = (int(x) for x in ga.get("Address").split("/"))
                 raw = main * 2048 + middle * 256 + sub
@@ -124,3 +125,12 @@ def test_end_to_end(tmp_path):
     assert len(gas) == 14
     for name in ("group_addresses.xml", "group_addresses.csv", "objects.md"):
         assert (tmp_path / name).stat().st_size > 0
+
+
+def test_reserved_address_never_used(spec, mapping):
+    gas, main_names, middle_names = generate.build(spec, mapping)
+    assert all(g.address != "0/0/0" for g in gas)
+    csv_text = generate.to_csv(gas, main_names, middle_names)
+    assert '"0";"0";"0"' not in csv_text
+    root = ET.fromstring(generate.to_xml(gas, main_names, middle_names))
+    assert all(ga.get("Address") != "0/0/0" for ga in root.iter(f"{{{generate.GA_NS}}}GroupAddress"))

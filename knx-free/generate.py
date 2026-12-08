@@ -10,7 +10,7 @@ Salida (en la carpeta indicada):
 Reglas de direccionamiento (3 niveles):
   - Grupo principal: categoría de la función (iluminación, persianas...), ver mapping.yaml
   - Grupo medio: planta de la estancia (máximo 8 plantas distintas)
-  - Subgrupo: contador por (principal, medio), de 0 a 255
+  - Subgrupo: contador por (principal, medio), de 0 a 255 (en 0/0 empieza en 1: 0/0/0 está reservada)
   Se puede forzar con x-knx.main_group / x-knx.middle_group en cada función.
 
 Uso:
@@ -34,6 +34,7 @@ GA_NS = "http://knx.org/xml/ga-export/01"
 MAX_MIDDLE = 8      # grupos medios 0-7 en estilo de 3 niveles
 MAX_SUB = 256       # subgrupos 0-255
 MAX_MAIN = 32       # grupos principales 0-31
+MIN_RANGE = 1       # ETS no admite rangos que empiecen en 0 (la dirección 0/0/0 está reservada)
 
 
 class GenerationError(Exception):
@@ -139,7 +140,9 @@ def build(spec: dict, mapping: dict):
     middle_names: dict = {}
 
     def next_sub(main: int, middle: int, label: str) -> int:
-        sub = counters.get((main, middle), 0)
+        # 0/0/0 está reservada en KNX (ETS la rechaza): en el grupo 0/0 se empieza en 1.
+        first = 1 if (main, middle) == (0, 0) else 0
+        sub = counters.get((main, middle), first)
         if sub >= MAX_SUB:
             raise GenerationError(
                 f"El grupo {main}/{middle} supera {MAX_SUB} subgrupos al añadir '{label}'. "
@@ -225,7 +228,8 @@ def to_xml(gas, main_names, middle_names) -> bytes:
     for main in sorted({g.main for g in gas}):
         start = main * 2048
         main_el = ET.SubElement(
-            root, "GroupRange", Name=main_names[main], RangeStart=str(start), RangeEnd=str(start + 2047)
+            root, "GroupRange", Name=main_names[main],
+            RangeStart=str(max(start, MIN_RANGE)), RangeEnd=str(start + 2047),
         )
         for middle in sorted({g.middle for g in gas if g.main == main}):
             mstart = start + middle * 256
@@ -233,7 +237,7 @@ def to_xml(gas, main_names, middle_names) -> bytes:
                 main_el,
                 "GroupRange",
                 Name=middle_names[(main, middle)],
-                RangeStart=str(mstart),
+                RangeStart=str(max(mstart, MIN_RANGE)),
                 RangeEnd=str(mstart + 255),
             )
             for ga in sorted((g for g in gas if g.main == main and g.middle == middle), key=lambda g: g.sub):

@@ -4,11 +4,11 @@ Total: **14** direcciones de grupo. Revisar antes de importar en ETS.
 
 | Dirección | Nombre | DPT | Función | Nº escena | Necesidad |
 |---|---|---|---|---|---|
-| 0/0/0 | Salón Luz de techo - Conmutar | 1.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
-| 0/0/1 | Salón Luz de techo - Regular relativo | 3.007 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
-| 0/0/2 | Salón Luz de techo - Valor de brillo | 5.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
-| 0/0/3 | Salón Luz de techo - Estado on/off | 1.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
-| 0/0/4 | Salón Luz de techo - Estado de brillo | 5.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
+| 0/0/1 | Salón Luz de techo - Conmutar | 1.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
+| 0/0/2 | Salón Luz de techo - Regular relativo | 3.007 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
+| 0/0/3 | Salón Luz de techo - Valor de brillo | 5.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
+| 0/0/4 | Salón Luz de techo - Estado on/off | 1.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
+| 0/0/5 | Salón Luz de techo - Estado de brillo | 5.001 | salon_luz_techo |  | Quiero poder bajar la luz del salón para ver la tele. |
 | 1/0/0 | Salón Persiana ventanal - Subir/Bajar | 1.008 | salon_persiana |  | Que baje sola cuando da el sol fuerte por la tarde. |
 | 1/0/1 | Salón Persiana ventanal - Parar/Paso | 1.007 | salon_persiana |  | Que baje sola cuando da el sol fuerte por la tarde. |
 | 1/0/2 | Salón Persiana ventanal - Posición | 5.001 | salon_persiana |  | Que baje sola cuando da el sol fuerte por la tarde. |

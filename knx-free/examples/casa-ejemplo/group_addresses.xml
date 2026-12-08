@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <GroupAddress-Export xmlns="http://knx.org/xml/ga-export/01">
-  <GroupRange Name="Iluminación" RangeStart="0" RangeEnd="2047">
-    <GroupRange Name="Planta baja" RangeStart="0" RangeEnd="255">
-      <GroupAddress Name="Salón Luz de techo - Conmutar" Address="0/0/0" Description="salon_luz_techo" DPTs="DPST-1-1" />
-      <GroupAddress Name="Salón Luz de techo - Regular relativo" Address="0/0/1" Description="salon_luz_techo" DPTs="DPST-3-7" />
-      <GroupAddress Name="Salón Luz de techo - Valor de brillo" Address="0/0/2" Description="salon_luz_techo" DPTs="DPST-5-1" />
-      <GroupAddress Name="Salón Luz de techo - Estado on/off" Address="0/0/3" Description="salon_luz_techo" DPTs="DPST-1-1" />
-      <GroupAddress Name="Salón Luz de techo - Estado de brillo" Address="0/0/4" Description="salon_luz_techo" DPTs="DPST-5-1" />
+  <GroupRange Name="Iluminación" RangeStart="1" RangeEnd="2047">
+    <GroupRange Name="Planta baja" RangeStart="1" RangeEnd="255">
+      <GroupAddress Name="Salón Luz de techo - Conmutar" Address="0/0/1" Description="salon_luz_techo" DPTs="DPST-1-1" />
+      <GroupAddress Name="Salón Luz de techo - Regular relativo" Address="0/0/2" Description="salon_luz_techo" DPTs="DPST-3-7" />
+      <GroupAddress Name="Salón Luz de techo - Valor de brillo" Address="0/0/3" Description="salon_luz_techo" DPTs="DPST-5-1" />
+      <GroupAddress Name="Salón Luz de techo - Estado on/off" Address="0/0/4" Description="salon_luz_techo" DPTs="DPST-1-1" />
+      <GroupAddress Name="Salón Luz de techo - Estado de brillo" Address="0/0/5" Description="salon_luz_techo" DPTs="DPST-5-1" />
     </GroupRange>
   </GroupRange>
   <GroupRange Name="Persianas" RangeStart="2048" RangeEnd="4095">

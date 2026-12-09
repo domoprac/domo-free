@@ -1,0 +1,221 @@
+project: Casa ejemplo
+steps:
+- verified: true
+  action: Haz una copia de seguridad del proyecto antes de tocar nada
+  where: Pestaña Herramientas > Copias Seguridad Proyecto
+  expected: Se crea una copia del proyecto actual
+  check: La copia aparece con la fecha y hora de hoy
+  id: 1
+  section: Preparación
+  function: null
+- verified: true
+  action: Crea el espacio «Salón» si no existe ya
+  where: Árbol Periferia > Espacios, Categorías y Cuadros eléctricos
+  expected: El espacio aparece en el árbol
+  check: 'El nombre coincide con la especificación: Salón'
+  id: 2
+  section: 'Estancia: Salón'
+  function: null
+- verified: true
+  action: Crea una página de programa para «Salón» y llámala «1-Salón»
+  where: Pestaña Herramientas > Nueva Página
+  expected: La página aparece en las pestañas de páginas, en la parte inferior
+  check: El nombre de la página es 1-Salón
+  id: 3
+  section: 'Estancia: Salón'
+  function: null
+- verified: true
+  action: Crea el espacio «Dormitorio principal» si no existe ya
+  where: Árbol Periferia > Espacios, Categorías y Cuadros eléctricos
+  expected: El espacio aparece en el árbol
+  check: 'El nombre coincide con la especificación: Dormitorio principal'
+  id: 4
+  section: 'Estancia: Dormitorio principal'
+  function: null
+- verified: true
+  action: Crea una página de programa para «Dormitorio principal» y llámala «2-Dormitorio principal»
+  where: Pestaña Herramientas > Nueva Página
+  expected: La página aparece en las pestañas de páginas, en la parte inferior
+  check: El nombre de la página es 2-Dormitorio principal
+  id: 5
+  section: 'Estancia: Dormitorio principal'
+  function: null
+- verified: true
+  action: 'Identifica la salida regulable de «Luz de techo»: actuador (canal A1)'
+  where: Árbol Periferia > tu Miniserver > Salidas regulables, o la extensión del regulador (pestaña Añadir
+    dispositivo)
+  expected: Sabes qué canal regula la luz
+  check: Anotas el nombre del canal para conectarlo después
+  id: 6
+  section: 'Función: Salón · Luz de techo'
+  function: salon_luz_techo
+- verified: false
+  action: Añade el bloque de iluminación en la página «1-Salón»
+  where: Pestaña Bloques de funciones > Iluminación (busca «Controlador de iluminación» / Lighting Controller)
+  expected: El bloque aparece en la página
+  check: Lo nombras «Luz de techo»
+  id: 7
+  section: 'Función: Salón · Luz de techo'
+  function: salon_luz_techo
+- verified: false
+  action: Conecta la entrada (pulsador) y la salida regulable (actuador (canal A1)) al bloque
+  where: Página «1-Salón»
+  expected: El bloque queda conectado sin entradas huérfanas
+  check: Cada conexión corresponde a un elemento de la especificación
+  id: 8
+  section: 'Función: Salón · Luz de techo'
+  function: salon_luz_techo
+- verified: false
+  action: Ajusta el nivel mínimo de regulación a 10 %
+  where: Propiedades del bloque o de la salida regulable
+  expected: La luz no baja de ese nivel
+  check: En simulación o en vivo, el mínimo es 10 %
+  id: 9
+  section: 'Función: Salón · Luz de techo'
+  function: salon_luz_techo
+- verified: false
+  action: Ajusta el encendido suave a 1 s
+  where: Propiedades del bloque o de la salida regulable
+  expected: El encendido tarda ese tiempo en alcanzar el nivel
+  check: El tiempo es 1 s
+  id: 10
+  section: 'Función: Salón · Luz de techo'
+  function: salon_luz_techo
+- verified: true
+  action: Prueba «Luz de techo» en simulación
+  where: Pestaña Simulación
+  expected: 'El comportamiento coincide con la necesidad: Quiero poder bajar la luz del salón para ver
+    la tele.'
+  check: Regula de forma continua entre el mínimo y el 100 %.; Recuerda el último nivel al encender.
+  id: 11
+  section: 'Función: Salón · Luz de techo'
+  function: salon_luz_techo
+- verified: true
+  action: 'Identifica las salidas de subida y bajada de «Persiana ventanal»: sin definir en la especificación'
+  where: Árbol Periferia > tu Miniserver > Salidas digitales, o la extensión del actuador (pestaña Añadir
+    dispositivo)
+  expected: Sabes qué dos canales mueven la persiana
+  check: Anotas cuál sube y cuál baja
+  id: 12
+  section: 'Función: Salón · Persiana ventanal'
+  function: salon_persiana
+- verified: false
+  action: Añade el bloque de persiana en la página «1-Salón»
+  where: Pestaña Bloques de funciones > Sombreado (busca «Persiana automática» / Automatic Blinds)
+  expected: El bloque aparece en la página
+  check: Lo nombras «Persiana ventanal»
+  id: 13
+  section: 'Función: Salón · Persiana ventanal'
+  function: salon_persiana
+- verified: false
+  action: Conecta la entrada (sin definir en la especificación) y las salidas de subida y bajada al bloque
+  where: Página «1-Salón»
+  expected: El bloque queda conectado sin entradas huérfanas
+  check: Subida y bajada no están cruzadas
+  id: 14
+  section: 'Función: Salón · Persiana ventanal'
+  function: salon_persiana
+- verified: false
+  action: Ajusta el tiempo de recorrido a 38 s
+  where: Propiedades del bloque de persiana
+  expected: El bloque conoce el recorrido completo
+  check: El tiempo es 38 s
+  id: 15
+  section: 'Función: Salón · Persiana ventanal'
+  function: salon_persiana
+- verified: true
+  action: Prueba «Persiana ventanal» en simulación
+  where: Pestaña Simulación
+  expected: 'El comportamiento coincide con la necesidad: Que baje sola cuando da el sol fuerte por la
+    tarde.'
+  check: Se detiene al recibir una nueva pulsación durante el recorrido.
+  id: 16
+  section: 'Función: Salón · Persiana ventanal'
+  function: salon_persiana
+- verified: true
+  action: 'Identifica el sensor de temperatura y la salida de calor/frío de «Termostato dormitorio»: sin
+    definir en la especificación; sin definir en la especificación'
+  where: Árbol Periferia > tu Miniserver > Entradas analógicas (sensor) y Salidas digitales o regulables
+    (válvula)
+  expected: Sabes qué canales usa la zona
+  check: Anotas sensor y válvula
+  id: 17
+  section: 'Función: Dormitorio principal · Termostato dormitorio'
+  function: dormitorio1_clima
+- verified: false
+  action: Añade el bloque de regulación de habitación en la página «2-Dormitorio principal»
+  where: Pestaña Bloques de funciones > Clima (busca «Regulador inteligente de habitación» / Intelligent
+    Room Controller)
+  expected: El bloque aparece en la página
+  check: Lo nombras «Termostato dormitorio»
+  id: 18
+  section: 'Función: Dormitorio principal · Termostato dormitorio'
+  function: dormitorio1_clima
+- verified: false
+  action: Conecta el sensor de temperatura y la salida de la válvula al bloque
+  where: Página «2-Dormitorio principal»
+  expected: El bloque queda conectado sin entradas huérfanas
+  check: La temperatura medida llega al bloque
+  id: 19
+  section: 'Función: Dormitorio principal · Termostato dormitorio'
+  function: dormitorio1_clima
+- verified: false
+  action: Fija la temperatura de consigna por defecto en 19 °C
+  where: Propiedades del bloque de regulación
+  expected: La zona arranca con esa consigna
+  check: La consigna es 19 °C
+  id: 20
+  section: 'Función: Dormitorio principal · Termostato dormitorio'
+  function: dormitorio1_clima
+- verified: false
+  action: 'Selecciona el modo de funcionamiento: heating'
+  where: Propiedades del bloque de regulación
+  expected: El bloque solo actúa en el modo elegido
+  check: Modo = heating
+  id: 21
+  section: 'Función: Dormitorio principal · Termostato dormitorio'
+  function: dormitorio1_clima
+- verified: true
+  action: Prueba «Termostato dormitorio» en simulación
+  where: Pestaña Simulación
+  expected: 'El comportamiento coincide con la necesidad: Noches frescas, 19 grados para dormir.'
+  check: Comprueba cada entrada y cada salida de la función
+  id: 22
+  section: 'Función: Dormitorio principal · Termostato dormitorio'
+  function: dormitorio1_clima
+- verified: false
+  action: Crea la escena «Ver la tele» con estas acciones
+  where: Página de programa correspondiente; las escenas de iluminación suelen definirse en el bloque
+    de iluminación, y las demás acciones, con los valores de entrada del bloque de cada función
+  expected: Al activar la escena, cada función toma el valor indicado
+  check: Los valores de la lista se cumplen en simulación
+  detail: 'Salón · Luz de techo: 20
+
+    Salón · Persiana ventanal: 100'
+  id: 23
+  section: 'Escena: Ver la tele'
+  function: scene:ver_tele
+- verified: true
+  action: Repasa el proyecto completo en simulación
+  where: Pestaña Simulación
+  expected: Todas las funciones responden y no hay conexiones sueltas
+  check: Has marcado como hechas todas las comprobaciones anteriores
+  id: 24
+  section: Cierre
+  function: null
+- verified: true
+  action: Guarda el proyecto y haz una copia de seguridad final
+  where: Pestaña Herramientas > Copias Seguridad Proyecto
+  expected: Queda una copia del estado que vas a cargar
+  check: La copia aparece con la fecha y hora de hoy
+  id: 25
+  section: Cierre
+  function: null
+- verified: false
+  action: Carga el proyecto en el Miniserver solo cuando la simulación sea correcta
+  where: Barra superior de Config (botón de guardar en el Miniserver)
+  expected: El Miniserver recibe la configuración
+  check: Compruebas el funcionamiento real, función por función
+  id: 26
+  section: Cierre
+  function: null

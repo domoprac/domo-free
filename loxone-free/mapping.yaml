@@ -1,0 +1,271 @@
+# Plantillas de la secuencia guiada para Loxone Config (modo B).
+# Editable sin tocar código.
+#
+# Cada paso tiene: action, where, expected, check y, opcionalmente, detail y when.
+# verified: true  -> todos los nombres de menú de "where" se han visto en una captura de Config.
+# verified: false -> nombres tomados de conocimiento general o de la versión en inglés; confirmar.
+#
+# Vistos en capturas de Config (08/12/2026):
+#   Pestañas: Añadir dispositivo, Bloques de funciones, Herramientas, Simulación, Diagnósticos.
+#   Añadir dispositivo: Todos los dispositivos, Buscar dispositivos, Tree, Air, Link, Intercom, Exosphere.
+#   Bloques de funciones: Añadir Bloque Función, Iluminación, Clima, Sombreado, Energía, Acceso,
+#     Pulsadores e Interruptores (y más tras el botón »).
+#   Árbol Periferia: Espacios/Categorías/Cuadros eléctricos, Constantes, Flags de memoria, Variables del
+#     sistema, Modos de operación, Calendarios, Señales, Servidor meteorológico, Audio, Trusts, y bajo el
+#     Miniserver: Entradas/Salidas digitales, Entradas analógicas, Salidas regulables, Línea KNX/EIB,
+#     Entradas/Salidas virtuales, Intercom, Dispositivos de red, Mensajes, Grupos de iluminación, Link.
+# Los nombres de los bloques concretos (entre paréntesis en "where") siguen sin verificar.
+#
+# Datos disponibles en las plantillas: {room} {page} {func} {func_id} {need} {behavior}
+# {inputs_text} {outputs_text} {check_text} {opt_<opción>} {scene} {scene_actions}
+# when (opcional): { option: x, present: true } | { option: x, is: valor } | { option: x, in: [..] }
+
+setup:
+  - action: "Haz una copia de seguridad del proyecto antes de tocar nada"
+    where: "Pestaña Herramientas > Copias Seguridad Proyecto"
+    expected: "Se crea una copia del proyecto actual"
+    check: "La copia aparece con la fecha y hora de hoy"
+    verified: true
+
+per_room:
+  - action: "Crea el espacio «{room}» si no existe ya"
+    where: "Árbol Periferia > Espacios, Categorías y Cuadros eléctricos"
+    expected: "El espacio aparece en el árbol"
+    check: "El nombre coincide con la especificación: {room}"
+    verified: true
+  - action: "Crea una página de programa para «{room}» y llámala «{page}»"
+    where: "Pestaña Herramientas > Nueva Página"
+    expected: "La página aparece en las pestañas de páginas, en la parte inferior"
+    check: "El nombre de la página es {page}"
+    verified: true
+
+types:
+  light_switch:
+    - action: "Identifica la salida que enciende «{func}»: {outputs_text}"
+      where: "Árbol Periferia > tu Miniserver > Salidas digitales, o la extensión del actuador (pestaña Añadir dispositivo)"
+      expected: "Sabes qué canal gobierna la luz"
+      check: "Anotas el nombre del canal para conectarlo después"
+      verified: true
+    - action: "Añade el bloque de iluminación en la página «{page}»"
+      where: "Pestaña Bloques de funciones > Iluminación (busca «Controlador de iluminación» / Lighting Controller)"
+      expected: "El bloque aparece en la página"
+      check: "Lo nombras «{func}»"
+      verified: false
+    - action: "Conecta la entrada ({inputs_text}) y la salida ({outputs_text}) al bloque"
+      where: "Página «{page}»"
+      expected: "El bloque queda conectado sin entradas huérfanas"
+      check: "Cada conexión corresponde a un elemento de la especificación"
+      verified: false
+
+  light_dimmer:
+    - action: "Identifica la salida regulable de «{func}»: {outputs_text}"
+      where: "Árbol Periferia > tu Miniserver > Salidas regulables, o la extensión del regulador (pestaña Añadir dispositivo)"
+      expected: "Sabes qué canal regula la luz"
+      check: "Anotas el nombre del canal para conectarlo después"
+      verified: true
+    - action: "Añade el bloque de iluminación en la página «{page}»"
+      where: "Pestaña Bloques de funciones > Iluminación (busca «Controlador de iluminación» / Lighting Controller)"
+      expected: "El bloque aparece en la página"
+      check: "Lo nombras «{func}»"
+      verified: false
+    - action: "Conecta la entrada ({inputs_text}) y la salida regulable ({outputs_text}) al bloque"
+      where: "Página «{page}»"
+      expected: "El bloque queda conectado sin entradas huérfanas"
+      check: "Cada conexión corresponde a un elemento de la especificación"
+      verified: false
+    - action: "Ajusta el nivel mínimo de regulación a {opt_min_level_pct} %"
+      where: "Propiedades del bloque o de la salida regulable"
+      expected: "La luz no baja de ese nivel"
+      check: "En simulación o en vivo, el mínimo es {opt_min_level_pct} %"
+      verified: false
+      when: { option: min_level_pct, present: true }
+    - action: "Ajusta el encendido suave a {opt_soft_on_s} s"
+      where: "Propiedades del bloque o de la salida regulable"
+      expected: "El encendido tarda ese tiempo en alcanzar el nivel"
+      check: "El tiempo es {opt_soft_on_s} s"
+      verified: false
+      when: { option: soft_on_s, present: true }
+
+  light_rgbw:
+    - action: "Identifica las salidas de color de «{func}»: {outputs_text}"
+      where: "Árbol Periferia > extensión del controlador de color (pestaña Añadir dispositivo)"
+      expected: "Sabes qué canales gobiernan R, G, B y blanco"
+      check: "Anotas los canales"
+      verified: false
+    - action: "Añade el bloque de iluminación de color en la página «{page}» y conéctalo"
+      where: "Pestaña Bloques de funciones > Iluminación (busca «Controlador de iluminación» con RGB)"
+      expected: "El bloque controla el color y el brillo"
+      check: "Cambiar el color en simulación mueve las salidas correctas"
+      verified: false
+
+  blinds:
+    - action: "Identifica las salidas de subida y bajada de «{func}»: {outputs_text}"
+      where: "Árbol Periferia > tu Miniserver > Salidas digitales, o la extensión del actuador (pestaña Añadir dispositivo)"
+      expected: "Sabes qué dos canales mueven la persiana"
+      check: "Anotas cuál sube y cuál baja"
+      verified: true
+    - action: "Añade el bloque de persiana en la página «{page}»"
+      where: "Pestaña Bloques de funciones > Sombreado (busca «Persiana automática» / Automatic Blinds)"
+      expected: "El bloque aparece en la página"
+      check: "Lo nombras «{func}»"
+      verified: false
+    - action: "Conecta la entrada ({inputs_text}) y las salidas de subida y bajada al bloque"
+      where: "Página «{page}»"
+      expected: "El bloque queda conectado sin entradas huérfanas"
+      check: "Subida y bajada no están cruzadas"
+      verified: false
+    - action: "Ajusta el tiempo de recorrido a {opt_travel_time_s} s"
+      where: "Propiedades del bloque de persiana"
+      expected: "El bloque conoce el recorrido completo"
+      check: "El tiempo es {opt_travel_time_s} s"
+      verified: false
+    - action: "Activa el control de lamas"
+      where: "Propiedades del bloque de persiana"
+      expected: "El bloque ofrece posición de lamas"
+      check: "Las lamas responden en simulación"
+      verified: false
+      when: { option: slat_control, is: true }
+
+  hvac_zone:
+    - action: "Identifica el sensor de temperatura y la salida de calor/frío de «{func}»: {inputs_text}; {outputs_text}"
+      where: "Árbol Periferia > tu Miniserver > Entradas analógicas (sensor) y Salidas digitales o regulables (válvula)"
+      expected: "Sabes qué canales usa la zona"
+      check: "Anotas sensor y válvula"
+      verified: true
+    - action: "Añade el bloque de regulación de habitación en la página «{page}»"
+      where: "Pestaña Bloques de funciones > Clima (busca «Regulador inteligente de habitación» / Intelligent Room Controller)"
+      expected: "El bloque aparece en la página"
+      check: "Lo nombras «{func}»"
+      verified: false
+    - action: "Conecta el sensor de temperatura y la salida de la válvula al bloque"
+      where: "Página «{page}»"
+      expected: "El bloque queda conectado sin entradas huérfanas"
+      check: "La temperatura medida llega al bloque"
+      verified: false
+    - action: "Fija la temperatura de consigna por defecto en {opt_setpoint_default_c} °C"
+      where: "Propiedades del bloque de regulación"
+      expected: "La zona arranca con esa consigna"
+      check: "La consigna es {opt_setpoint_default_c} °C"
+      verified: false
+    - action: "Selecciona el modo de funcionamiento: {opt_mode}"
+      where: "Propiedades del bloque de regulación"
+      expected: "El bloque solo actúa en el modo elegido"
+      check: "Modo = {opt_mode}"
+      verified: false
+      when: { option: mode, present: true }
+
+  presence:
+    - action: "Añade la entrada del sensor de presencia de «{func}»: {inputs_text}"
+      where: "Árbol Periferia > Entradas digitales, o el dispositivo del sensor (pestaña Añadir dispositivo)"
+      expected: "La entrada existe y tiene nombre"
+      check: "Se activa al detectar presencia"
+      verified: true
+    - action: "Usa la señal en la función que la necesita (por ejemplo, iluminación automática) en la página «{page}»"
+      where: "Página «{page}»"
+      expected: "La presencia influye en esa función"
+      check: "En simulación, activar la presencia produce el efecto descrito: {behavior}"
+      verified: false
+
+  window_contact:
+    - action: "Añade la entrada del contacto de ventana «{func}»: {inputs_text}"
+      where: "Árbol Periferia > Entradas digitales, o el dispositivo del contacto (pestaña Añadir dispositivo)"
+      expected: "La entrada existe y tiene nombre"
+      check: "Cambia de estado al abrir y cerrar"
+      verified: true
+    - action: "Usa el contacto donde haga falta (clima, alarma o persianas) en la página «{page}»"
+      where: "Página «{page}»"
+      expected: "El contacto influye en esa función"
+      check: "En simulación, abrir la ventana produce el efecto descrito: {behavior}"
+      verified: false
+
+  door_contact:
+    - action: "Añade la entrada del contacto de puerta «{func}»: {inputs_text}"
+      where: "Árbol Periferia > Entradas digitales, o el dispositivo del contacto (pestaña Añadir dispositivo)"
+      expected: "La entrada existe y tiene nombre"
+      check: "Cambia de estado al abrir y cerrar"
+      verified: true
+    - action: "Usa el contacto donde haga falta en la página «{page}»"
+      where: "Página «{page}»"
+      expected: "El contacto influye en esa función"
+      check: "En simulación, abrir la puerta produce el efecto descrito: {behavior}"
+      verified: false
+
+  energy_meter:
+    - action: "Añade el contador de energía «{func}»: {inputs_text}"
+      where: "Pestaña Añadir dispositivo (contador por Modbus, Tree u otro)"
+      expected: "El contador aparece en el árbol Periferia"
+      check: "Se leen valores de potencia"
+      verified: false
+    - action: "Añade el bloque de medida de energía en la página «{page}» y conéctalo"
+      where: "Pestaña Bloques de funciones > Energía (busca «Monitor de energía» / Energy Monitor)"
+      expected: "El bloque muestra potencia y consumo"
+      check: "Los valores coinciden con el contador"
+      verified: false
+
+  alarm_zone:
+    - action: "Añade las entradas de la zona de alarma «{func}»: {inputs_text}"
+      where: "Árbol Periferia > Entradas digitales, o el dispositivo de seguridad (pestaña Añadir dispositivo)"
+      expected: "Las entradas existen y tienen nombre"
+      check: "Cada sensor cambia de estado al activarse"
+      verified: true
+    - action: "Añade el bloque de alarma en la página «{page}» y conecta las entradas y las salidas ({outputs_text})"
+      where: "Pestaña Bloques de funciones (busca «Alarma» / Alarm; la categoría puede ser otra de la lista)"
+      expected: "El bloque dispara las salidas al activarse"
+      check: "En simulación, la alarma se arma, se dispara y se desarma"
+      verified: false
+
+  generic_switch:
+    - action: "Define la entrada y la salida de «{func}»: {inputs_text}; {outputs_text}"
+      where: "Árbol Periferia > Entradas digitales / Salidas digitales"
+      expected: "Los canales existen y tienen nombre"
+      check: "Anotas los canales"
+      verified: true
+    - action: "Conéctalos con el bloque o la lógica que describe la necesidad: {behavior}"
+      where: "Página «{page}»"
+      expected: "La lógica hace lo descrito"
+      check: "Se prueba en simulación"
+      verified: false
+
+  generic_value:
+    - action: "Define la fuente del valor de «{func}»: {inputs_text}"
+      where: "Árbol Periferia > Entradas analógicas, o Entradas virtuales"
+      expected: "La entrada existe y tiene nombre"
+      check: "Se lee un valor coherente"
+      verified: true
+    - action: "Úsalo en la lógica que describe la necesidad: {behavior}"
+      where: "Página «{page}»"
+      expected: "La lógica hace lo descrito"
+      check: "Se prueba en simulación"
+      verified: false
+
+simulation_check:
+  action: "Prueba «{func}» en simulación"
+  where: "Pestaña Simulación"
+  expected: "El comportamiento coincide con la necesidad: {need}"
+  check: "{check_text}"
+  verified: true
+
+scene:
+  - action: "Crea la escena «{scene}» con estas acciones"
+    detail: "{scene_actions}"
+    where: "Página de programa correspondiente; las escenas de iluminación suelen definirse en el bloque de iluminación, y las demás acciones, con los valores de entrada del bloque de cada función"
+    expected: "Al activar la escena, cada función toma el valor indicado"
+    check: "Los valores de la lista se cumplen en simulación"
+    verified: false
+
+closing:
+  - action: "Repasa el proyecto completo en simulación"
+    where: "Pestaña Simulación"
+    expected: "Todas las funciones responden y no hay conexiones sueltas"
+    check: "Has marcado como hechas todas las comprobaciones anteriores"
+    verified: true
+  - action: "Guarda el proyecto y haz una copia de seguridad final"
+    where: "Pestaña Herramientas > Copias Seguridad Proyecto"
+    expected: "Queda una copia del estado que vas a cargar"
+    check: "La copia aparece con la fecha y hora de hoy"
+    verified: true
+  - action: "Carga el proyecto en el Miniserver solo cuando la simulación sea correcta"
+    where: "Barra superior de Config (botón de guardar en el Miniserver)"
+    expected: "El Miniserver recibe la configuración"
+    check: "Compruebas el funcionamiento real, función por función"
+    verified: false

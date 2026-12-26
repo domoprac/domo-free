@@ -134,3 +134,11 @@ def test_reserved_address_never_used(spec, mapping):
     assert '"0";"0";"0"' not in csv_text
     root = ET.fromstring(generate.to_xml(gas, main_names, middle_names))
     assert all(ga.get("Address") != "0/0/0" for ga in root.iter(f"{{{generate.GA_NS}}}GroupAddress"))
+
+
+def test_every_address_remembers_its_object_key(spec, mapping):
+    gas, _, _ = generate.build(spec, mapping)
+    assert all(g.key for g in gas)
+    blinds = {g.key for g in gas if g.function == "salon_persiana"}
+    assert blinds == {"move", "stop", "position", "status_position"}
+    assert [g.key for g in gas if g.function.startswith("scene:")] == ["scene"]

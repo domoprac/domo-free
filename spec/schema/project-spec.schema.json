@@ -8,8 +8,8 @@
   "additionalProperties": false,
   "properties": {
     "spec_version": {
-      "description": "Versión del esquema. Cambia solo con rupturas de compatibilidad.",
-      "const": "0.1"
+      "description": "Versión del esquema. 0.2 añade devices y function.device (opcionales); 0.1 sigue siendo válida.",
+      "enum": ["0.1", "0.2"]
     },
     "project": { "$ref": "#/$defs/project" },
     "rooms": {
@@ -25,6 +25,11 @@
     "scenes": {
       "type": "array",
       "items": { "$ref": "#/$defs/scene" }
+    },
+    "devices": {
+      "type": "array",
+      "description": "Dispositivos ya elegidos (actuadores, sensores). El módulo de diseño parte de ellos y no propone otros.",
+      "items": { "$ref": "#/$defs/device" }
     }
   },
 
@@ -138,6 +143,7 @@
           "type": "object",
           "description": "Opciones específicas del tipo (ver README)."
         },
+        "device": { "$ref": "#/$defs/device_ref" },
         "x-knx": { "$ref": "#/$defs/knx_override" },
         "x-loxone": { "$ref": "#/$defs/loxone_override" }
       },
@@ -186,6 +192,31 @@
           }
         }
       ]
+    },
+
+    "device": {
+      "type": "object",
+      "required": ["id", "manufacturer", "model"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "manufacturer": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "reference": { "type": "string", "description": "Referencia comercial, solo si está comprobada en la ficha del fabricante." },
+        "system": { "enum": ["knx", "loxone"] },
+        "channels": { "type": "integer", "minimum": 1, "description": "Número de canales del dispositivo." },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "device_ref": {
+      "type": "object",
+      "required": ["ref"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "$ref": "#/$defs/id", "description": "Referencia a devices[].id" },
+        "channel": { "type": "integer", "minimum": 1 }
+      }
     },
 
     "endpoint": {

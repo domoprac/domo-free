@@ -12,7 +12,7 @@ El destino es un **producto web (SaaS)**: la persona conversa con un agente que 
 |---|---|---|
 | [`spec/`](spec/) | Especificación común del proyecto (esquema, ejemplo, validador) | Fase 1 hecha |
 | [`knx-free/`](knx-free/) | KNX: direcciones de grupo para ETS 5.x | Fase 2a hecha, XML probado con ETS 5.7.7 |
-| [`loxone-free/`](loxone-free/) | Loxone: pasos guiados para Config; esquema de bloques en la siguiente fase | Fase 2b en borrador |
+| [`loxone-free/`](loxone-free/) | Loxone: pasos guiados para Config y diseño de bloques con su unión a KNX | Fase 2b en borrador, 2c primera versión (persianas) |
 
 ## Cómo funciona el producto
 
@@ -93,8 +93,9 @@ Agente:  Ahora el Miniserver: ¿quieres que baje solas según el sol?
 
 Con el actuador ya elegido, direcciones de grupo con su tipo de dato (DPT) en un fichero que ETS importa.
 
-- **Hoy**: plantillas por tipo de función (`knx-free/mapping.yaml`), probadas con ETS 5.7.7.
-- **Previsto (Fase 2c)**: mapa de objetos por actuador concreto, tomado de su programa de aplicación o de su exportación de ETS.
+- **Hoy**: plantillas por tipo de función (`knx-free/mapping.yaml`), probadas con ETS 5.7.7. La función ya puede indicar su dispositivo y canal (`devices`), que se valida, pero los objetos siguen saliendo de la plantilla.
+- **Previsto**: mapa de objetos por actuador concreto, tomado de su programa de aplicación o de su exportación de ETS.
+- **Previsto**: actualizar dispositivos cuando cambia el programa de aplicación (parámetros y enlaces de direcciones conservados) y un agente local con IA abierta conectado a un servidor MCP de KNX-free. Detalle en [`knx-free/README.md`](knx-free/README.md#funciones-previstas).
 
 ### Loxone
 
@@ -105,18 +106,21 @@ Loxone Config se programa con bloques en una aplicación de escritorio y no se m
 | **Objetos KNX a crear** | En Periferia, bajo Línea KNX/EIB: nombre según tu convención, dirección de grupo, tipo de dato y sentido (sensor o actuador) |
 | **Enlaces** | Qué pin de qué bloque va con qué objeto |
 | **Esquema de bloques** | El diagrama de bloques y sus uniones |
-| **Pasos de montaje** | Secuencia numerada con comprobación en cada paso (ya generada en borrador) |
+| **Pasos de montaje** | Secuencia numerada con comprobación en cada paso |
 | **Casos de prueba** | Qué activar en la simulación de Config y qué resultado esperar |
+
+Hoy `loxone-free/design.py` entrega todo esto para **persianas** (bloque «Sombreado KNX»), con las direcciones tomadas de `knx-free`. Cada dato lleva su estado de verificación (⚠ si es un supuesto por confirmar en Config).
 
 ## Estado actual y lo previsto
 
 | Pieza | Hoy | Previsto |
 |---|---|---|
-| Especificación | Esquema v0.1 con estancias, funciones y escenas | Sección `devices` con el dispositivo y el canal de cada función |
+| Especificación | Esquema v0.2: estancias, funciones, escenas y dispositivos elegidos (`devices`), con validación de canales | Más tipos de función y catálogo de dispositivos |
 | KNX | Direcciones por tipo de función | Direcciones por actuador elegido |
-| Loxone | Pasos guiados, nombres de menú verificados en parte | Esquema de bloques, objetos KNX, enlaces y casos de prueba |
+| Loxone | Pasos guiados (borrador) y diseño de bloques para persianas: objetos KNX, enlaces, esquema y casos de prueba | Más tipos de función y pines verificados con Config |
 | Catálogos | No existen | Dispositivos y bloques, cada entrada con fuente, fecha y estado de verificación |
 | Agente | Este documento | Flujo de preguntas en datos y agente conectado a la web |
+| Mantenimiento de la instalación | No existe | Migración de dispositivos al cambiar de programa de aplicación y agente local con servidor MCP |
 
 ## Uso rápido
 
@@ -127,7 +131,11 @@ python spec/tools/validate.py spec/examples/casa-ejemplo.yaml
 python knx-free/generate.py spec/examples/casa-ejemplo.yaml -o out/knx
 python loxone-free/generate_steps.py spec/examples/casa-ejemplo.yaml -o out/loxone
 
-python -m pytest knx-free/tests loxone-free/tests
+# Persianas con actuador de 4 canales: direcciones para ETS y diseño de bloques para Config
+python knx-free/generate.py spec/examples/persianas-zennio.yaml -o out/knx-persianas
+python loxone-free/design.py spec/examples/persianas-zennio.yaml -o out/loxone-persianas
+
+python -m pytest spec/tests knx-free/tests loxone-free/tests
 ```
 
 ## Hoja de ruta
@@ -139,10 +147,12 @@ Cada fase termina con una revisión antes de pasar a la siguiente.
 | 1 | Esquema de especificación común, ejemplo y validador | **Hecha** |
 | 2a | `knx-free`: direcciones de grupo en XML/CSV importable en ETS | **Hecha, XML probado con ETS 5.7.7** |
 | 2b | `loxone-free`: pasos guiados de montaje | **Borrador, pendiente de contrastar con Config** |
-| 2c | `loxone-free`: esquema de bloques, objetos KNX y enlaces con los pines, casos de simulación. `knx-free`: direcciones desde el actuador elegido | **Siguiente** |
-| 3 | Módulo A: catálogo de dispositivos con fuente y cálculo de instalación (propuesta de dispositivos) | Pendiente |
+| 2c | `loxone-free`: esquema de bloques, objetos KNX y enlaces con los pines, casos de simulación. `spec`: dispositivos elegidos | **Primera versión (persianas), pendiente de contrastar con Config.** Falta el mapa de objetos por actuador en `knx-free` |
+| 3 | Módulo A: catálogo de dispositivos con procedencia (fabricante, KNX Association, ficheros del usuario y datos públicos; ver `knx-free/README.md`) y cálculo de instalación (propuesta de dispositivos) | Pendiente |
 | 4 | Flujo de diálogo ejecutable (preguntas en datos) y agente para la web | Pendiente |
 | 5 | Aplicación sobre sistemas reales: bus KNX con Calimero y MCP existentes, siempre con simulación y revisión previas | Pendiente |
+| 6 | `knx-free`: actualizar dispositivos al cambiar el programa de aplicación (informe de equivalencias y, después, fichero para una copia del proyecto) | Pendiente |
+| 7 | `knx-free`: servidor MCP y agente local con IA abierta para mantener la instalación del cliente (actualizaciones, avisos de hardware) | Pendiente |
 
 ## Para producción
 
@@ -150,7 +160,8 @@ Cada fase termina con una revisión antes de pasar a la siguiente.
 - **Datos de clientes**: RGPD. Nada de proyectos reales en el repositorio ni en los ejemplos.
 - **Programar no es instalar**: la lógica en Config o ETS es software, pero el cableado y el cuadro eléctrico requieren una persona cualificada según la normativa local.
 - **Fuentes de terceros**: se guardan datos técnicos y enlaces, no copias de manuales. Se respetan las condiciones de cada web: parte de la documentación de Loxone y de Zennio bloquea el acceso automático, así que esos datos entran por exportaciones oficiales o los aporta la persona.
-- **Precios**: son datos de distribuidor, siempre con fecha. Nunca se inventan.
+- **Precios**: orientativos y marcados como estimados, con país, fecha y fuente. Nunca se inventan.
+- **Marcas**: «KNX», «Loxone» y los nombres de fabricantes pertenecen a sus titulares. Se revisan sus normas de uso antes de publicar el nombre del producto.
 
 ## Fuentes y herramientas relacionadas
 

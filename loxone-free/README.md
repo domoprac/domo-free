@@ -2,7 +2,7 @@
 
 Componente Loxone de Domo-free. El usuario describe lo que quiere con sus palabras y la IA, a partir de la especificación de `spec/`, **programa el sistema o le entrega los pasos en una secuencia sencilla** para que lo programe él mismo, sin necesitar un profesional.
 
-> Estado: **Fase 2b en borrador**. El modo B (pasos guiados) genera una secuencia completa. Los nombres de menú se han contrastado con una captura de Loxone Config solo en parte: ver "Qué está verificado". El modo A (Config MCP) está pendiente.
+> Estado: **Fase 2b en borrador y Fase 2c en primera versión** (diseño de bloques para persianas). Los nombres de menú y de pines se han contrastado con capturas de Loxone Config solo en parte: ver "Qué está verificado". El modo A (Config MCP) está pendiente.
 
 ## Dos modos de uso
 
@@ -29,6 +29,38 @@ Salida en `out/`:
 | `steps.yaml` | Los mismos pasos como datos, para otras herramientas |
 
 En `examples/casa-ejemplo/` hay una salida ya generada.
+
+## Diseño de bloques y unión con KNX (Fase 2c)
+
+Loxone Config se programa con bloques y no se maneja desde fuera, así que este componente **muestra cómo montarlo**. Para una instalación mixta (KNX como bus y Miniserver para la lógica), `design.py` entrega, para cada función con diseño:
+
+| Entregable | Qué contiene |
+|---|---|
+| Objetos KNX a crear | En Línea KNX/EIB: nombre según la convención del proyecto, espacio, categoría, tipo, dirección de grupo, DPT y sentido |
+| Enlaces | Qué pin de qué bloque va con qué objeto |
+| Esquema | Diagrama Mermaid del bloque y sus conexiones |
+| Pasos de montaje | Seis pasos con dónde hacerlos |
+| Casos de prueba | Qué activar en la simulación de Config y qué esperar |
+
+```bash
+python loxone-free/design.py spec/examples/persianas-zennio.yaml -o out/
+python -m pytest loxone-free/tests
+```
+
+Las direcciones salen de `knx-free`, de modo que lo que se importa en ETS y lo que se crea en Config **coincide por construcción** (hay un test que lo comprueba). Los bloques y los diseños están en [`blocks.yaml`](blocks.yaml) y se editan sin tocar código. En `examples/persianas-zennio/` hay una salida ya generada.
+
+Hoy hay diseño para **persianas** con el bloque «Sombreado KNX». Los tipos sin diseño se listan al final de `design.md`; no se ocultan.
+
+### Qué está verificado en el diseño de bloques
+
+| Dato | Estado |
+|---|---|
+| Título del bloque «Sombreado KNX», su categoría y los **nombres** de sus pines (Po, Pc, Pos; Lo, So, Pos) | Visto en capturas de Config |
+| Tipo «Dimmer/Posición EIS6» para posición y estado | Visto en una captura |
+| Convención de nombres («PERSIANA n …») | Tomada de un proyecto real |
+| **Significado** de cada pin | Supuesto: confirmar con el icono (i) del bloque |
+| Tipo del desplegable para los objetos de subir/bajar y parar | Supuesto (marcado con ⚠) |
+| Polaridad (0 sube y 1 baja) y que 0 % sea persiana arriba | Tomado de manuales de la familia ACTinBOX de Zennio, no del manual de tu modelo ni de Loxone |
 
 ## Cómo es la secuencia
 
@@ -67,5 +99,5 @@ Pendiente de contrastar con capturas: el desplegable de cada categoría de bloqu
 
 - Contrastar con capturas de Config los pasos marcados como por verificar.
 - Si el Miniserver tiene una línea KNX/EIB, enlazar con KNX-free: las direcciones de grupo generadas podrían usarse como entradas y salidas en Loxone. Por estudiar.
-- Fase 2c: esquema de bloques con sus uniones, objetos KNX a crear en la Línea KNX/EIB, enlaces pin a objeto y casos de prueba para la simulación (ver «Qué entrega cada sistema» en el README raíz).
+- Fase 2c: contrastar con Config el significado de los pines y los tipos del desplegable, y ampliar los diseños a iluminación, clima y otros tipos.
 - Fase 5: modo A con el Config MCP, siempre con simulación previa y confirmación del usuario.

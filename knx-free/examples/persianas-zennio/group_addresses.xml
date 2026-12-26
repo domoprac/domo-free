@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GroupAddress-Export xmlns="http://knx.org/xml/ga-export/01">
+  <GroupRange Name="Persianas" RangeStart="8192" RangeEnd="10239">
+    <GroupRange Name="Planta baja" RangeStart="8192" RangeEnd="8447">
+      <GroupAddress Name="Salón Ventanal sur-oeste - Subir/Bajar" Address="4/0/0" Description="persiana_salon_so" DPTs="DPST-1-8" />
+      <GroupAddress Name="Salón Ventanal sur-oeste - Parar/Paso" Address="4/0/1" Description="persiana_salon_so" DPTs="DPST-1-7" />
+      <GroupAddress Name="Salón Ventanal sur-oeste - Posición" Address="4/0/2" Description="persiana_salon_so" DPTs="DPST-5-1" />
+      <GroupAddress Name="Salón Ventanal sur-oeste - Estado de posición" Address="4/0/3" Description="persiana_salon_so" DPTs="DPST-5-1" />
+      <GroupAddress Name="Salón Ventanal sur-este - Subir/Bajar" Address="4/0/4" Description="persiana_salon_se" DPTs="DPST-1-8" />
+      <GroupAddress Name="Salón Ventanal sur-este - Parar/Paso" Address="4/0/5" Description="persiana_salon_se" DPTs="DPST-1-7" />
+      <GroupAddress Name="Salón Ventanal sur-este - Posición" Address="4/0/6" Description="persiana_salon_se" DPTs="DPST-5-1" />
+      <GroupAddress Name="Salón Ventanal sur-este - Estado de posición" Address="4/0/7" Description="persiana_salon_se" DPTs="DPST-5-1" />
+      <GroupAddress Name="Estudio Ventana - Subir/Bajar" Address="4/0/8" Description="persiana_estudio" DPTs="DPST-1-8" />
+      <GroupAddress Name="Estudio Ventana - Parar/Paso" Address="4/0/9" Description="persiana_estudio" DPTs="DPST-1-7" />
+      <GroupAddress Name="Estudio Ventana - Posición" Address="4/0/10" Description="persiana_estudio" DPTs="DPST-5-1" />
+      <GroupAddress Name="Estudio Ventana - Estado de posición" Address="4/0/11" Description="persiana_estudio" DPTs="DPST-5-1" />
+      <GroupAddress Name="Dormitorio principal Ventana - Subir/Bajar" Address="4/0/12" Description="persiana_dormitorio" DPTs="DPST-1-8" />
+      <GroupAddress Name="Dormitorio principal Ventana - Parar/Paso" Address="4/0/13" Description="persiana_dormitorio" DPTs="DPST-1-7" />
+      <GroupAddress Name="Dormitorio principal Ventana - Posición" Address="4/0/14" Description="persiana_dormitorio" DPTs="DPST-5-1" />
+      <GroupAddress Name="Dormitorio principal Ventana - Estado de posición" Address="4/0/15" Description="persiana_dormitorio" DPTs="DPST-5-1" />
+    </GroupRange>
+  </GroupRange>
+</GroupAddress-Export>

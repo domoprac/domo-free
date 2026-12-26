@@ -1,0 +1,69 @@
+# Ejemplo de la Fase 2c: cuatro persianas con un actuador KNX de 4 canales y lógica en el Miniserver.
+# Datos ficticios. Las direcciones salen del grupo principal 4, como en una instalación real mixta.
+spec_version: "0.2"
+
+project:
+  name: Persianas con actuador KNX de 4 canales
+  client: Ejemplo
+  version: 0.1.0
+  language: es
+  targets: [knx, loxone]
+  knx:
+    ets_version: "5.7"
+    ga_levels: 3
+    main_groups:
+      "4": Persianas
+  loxone:
+    config_min_version: "17.3"
+    miniserver: gen1
+
+rooms:
+  - { id: salon, name: Salón, floor: Planta baja }
+  - { id: estudio, name: Estudio, floor: Planta baja }
+  - { id: dormitorio, name: Dormitorio principal, floor: Planta baja }
+
+devices:
+  - id: actuador_persianas
+    manufacturer: Zennio
+    model: MAXinBOX SHUTTER 4CH
+    system: knx
+    channels: 4
+
+functions:
+  - id: persiana_salon_so
+    room: salon
+    type: blinds
+    name: Ventanal sur-oeste
+    need: "Subir y bajar la persiana del ventanal desde el pulsador."
+    acceptance:
+      - "Una nueva pulsación durante el recorrido detiene la persiana."
+    device: { ref: actuador_persianas, channel: 1 }
+    options: { travel_time_s: 38 }
+    x-knx: { main_group: 4 }
+
+  - id: persiana_salon_se
+    room: salon
+    type: blinds
+    name: Ventanal sur-este
+    need: "Que se maneje igual que la otra persiana del salón."
+    device: { ref: actuador_persianas, channel: 2 }
+    options: { travel_time_s: 38 }
+    x-knx: { main_group: 4 }
+
+  - id: persiana_estudio
+    room: estudio
+    type: blinds
+    name: Ventana
+    need: "Poder bajarla del todo para trabajar sin reflejos."
+    device: { ref: actuador_persianas, channel: 3 }
+    options: { travel_time_s: 30 }
+    x-knx: { main_group: 4 }
+
+  - id: persiana_dormitorio
+    room: dormitorio
+    type: blinds
+    name: Ventana
+    need: "Dormir a oscuras."
+    device: { ref: actuador_persianas, channel: 4 }
+    options: { travel_time_s: 30 }
+    x-knx: { main_group: 4 }

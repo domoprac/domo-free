@@ -51,6 +51,7 @@ class GA:
     function: str
     need: str
     scene_number: int | None = None
+    key: str = ""            # clave del objeto en mapping.yaml (move, stop, position...)
 
     @property
     def address(self) -> str:
@@ -190,6 +191,7 @@ def build(spec: dict, mapping: dict):
                     dpt=dpt,
                     function=func["id"],
                     need=func.get("need", ""),
+                    key=obj["key"],
                 )
             )
 
@@ -213,6 +215,7 @@ def build(spec: dict, mapping: dict):
                     function=f"scene:{scene['id']}",
                     need=scene.get("need", ""),
                     scene_number=number,
+                    key="scene",
                 )
             )
 

@@ -1,0 +1,48 @@
+# Catálogo de bloques de Loxone Config y plantillas de diseño por tipo de función (Fase 2c).
+# Editable sin tocar código. Cada dato lleva su estado de verificación:
+#   verified: true  -> visto en una captura de Config (08/12/2026) o en la documentación indicada
+#   verified: false -> supuesto razonable; confirmar en Config antes de fiarse
+
+blocks:
+  sombreado_knx:
+    title: "Sombreado KNX"          # título visto en la página del Salón del proyecto
+    title_verified: true
+    category: "Sombreado"           # categoría vista en la pestaña Bloques de funciones
+    pins:
+      inputs:
+        - { name: Po,  meaning: "pulsador subir", verified: false }
+        - { name: Pc,  meaning: "pulsador bajar", verified: false }
+        - { name: Pos, meaning: "posición actual (realimentación)", verified: false }
+      outputs:
+        - { name: Lo,  meaning: "orden de movimiento largo (subir/bajar)", verified: false }
+        - { name: So,  meaning: "orden corta (parar o paso)", verified: false }
+        - { name: Pos, meaning: "posición objetivo", verified: false }
+    # Los nombres de los pines se ven en la captura; su significado es un supuesto.
+    # Se confirma con el icono (i) del bloque.
+
+designs:
+  blinds:
+    block: sombreado_knx
+    category: "Persianas"
+    name_base: "PERSIANA {n} {room} {name}"       # sigue la convención del proyecto real
+    objects:
+      - { key: move,            role: actuator, label: "SUBIR/BAJAR", pin: Lo,  loxone_type: "Interruptor EIS1 (DPT1)", type_verified: false }
+      - { key: stop,            role: actuator, label: "PARAR/PASO",  pin: So,  loxone_type: "Interruptor EIS1 (DPT1)", type_verified: false }
+      - { key: position,        role: actuator, label: "POSICION",    pin: Pos, loxone_type: "Dimmer/Posición EIS6 (DPT5)", type_verified: true }
+      - { key: status_position, role: sensor,   label: "ESTADO",      pin: Pos, loxone_type: "Dimmer/Posición EIS6 (DPT5)", type_verified: true }
+    external_inputs:
+      - { pin: Po, label: "Pulsador subir" }
+      - { pin: Pc, label: "Pulsador bajar" }
+    tests:
+      - name: "Subir"
+        do: "Activa la entrada Po (pulsador subir)"
+        expect: "El objeto «{move}» recibe el valor de subir (0 con la convención de Zennio)"
+      - name: "Bajar"
+        do: "Activa la entrada Pc (pulsador bajar)"
+        expect: "El objeto «{move}» recibe el valor de bajar (1 con la convención de Zennio)"
+      - name: "Parar durante el recorrido"
+        do: "Con la persiana en movimiento, vuelve a pulsar"
+        expect: "Sale una orden por «{stop}» y el movimiento se detiene"
+      - name: "Realimentación de posición"
+        do: "En la simulación, pon el sensor «{status_position}» a 100"
+        expect: "La entrada Pos del bloque recibe 100 % (persiana abajo del todo con la convención de Zennio)"

@@ -1,0 +1,403 @@
+project: Persianas con actuador KNX de 4 canales
+designs:
+- function: persiana_salon_so
+  name: Ventanal sur-oeste
+  room: Salón
+  device: Zennio MAXinBOX SHUTTER 4CH, canal 1
+  block:
+    type: sombreado_knx
+    title: Sombreado KNX
+    name: PERSIANA 1 SALON VENTANAL SUR-OESTE
+  external_inputs: &id001
+  - pin: Po
+    label: Pulsador subir
+  - pin: Pc
+    label: Pulsador bajar
+  objects:
+  - key: move
+    name: PERSIANA 1 SALON VENTANAL SUR-OESTE - SUBIR/BAJAR
+    space: Salón
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/0
+    dpt: '1.008'
+  - key: stop
+    name: PERSIANA 1 SALON VENTANAL SUR-OESTE - PARAR/PASO
+    space: Salón
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/1
+    dpt: '1.007'
+  - key: position
+    name: PERSIANA 1 SALON VENTANAL SUR-OESTE - POSICION
+    space: Salón
+    category: Persianas
+    role: actuator
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/2
+    dpt: '5.001'
+  - key: status_position
+    name: PERSIANA 1 SALON VENTANAL SUR-OESTE - ESTADO
+    space: Salón
+    category: Persianas
+    role: sensor
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/3
+    dpt: '5.001'
+  links:
+  - pin: Lo
+    direction: out
+    object: PERSIANA 1 SALON VENTANAL SUR-OESTE - SUBIR/BAJAR
+    address: 4/0/0
+  - pin: So
+    direction: out
+    object: PERSIANA 1 SALON VENTANAL SUR-OESTE - PARAR/PASO
+    address: 4/0/1
+  - pin: Pos
+    direction: out
+    object: PERSIANA 1 SALON VENTANAL SUR-OESTE - POSICION
+    address: 4/0/2
+  - pin: Pos
+    direction: in
+    object: PERSIANA 1 SALON VENTANAL SUR-OESTE - ESTADO
+    address: 4/0/3
+  steps:
+  - action: Crea los 4 objetos KNX de la tabla, con su dirección y su tipo
+    where: Pestaña KNX > Añadir Sensor KNX/EIB y Añadir Actuador KNX/EIB
+    verified: true
+  - action: Añade el bloque «Sombreado KNX» y llámalo «PERSIANA 1 SALON VENTANAL SUR-OESTE»
+    where: Pestaña Bloques de funciones > Sombreado
+    verified: true
+  - action: Enlaza los pines con los objetos según la tabla de enlaces
+    where: Página de programa de la estancia
+    verified: false
+  - action: 'Conecta las entradas del bloque a tus pulsadores: Po (pulsador subir), Pc (pulsador bajar)'
+    where: Página de programa de la estancia
+    verified: false
+  - action: Asigna el espacio «Salón» y la categoría «Persianas» a los objetos y al bloque
+    where: Propiedades de cada elemento
+    verified: false
+  - action: Prueba los casos de la tabla antes de cargar nada al Miniserver
+    where: Pestaña Simulación
+    verified: true
+  tests:
+  - name: Subir
+    do: Activa la entrada Po (pulsador subir)
+    expect: El objeto «PERSIANA 1 SALON VENTANAL SUR-OESTE - SUBIR/BAJAR» recibe el valor de subir (0
+      con la convención de Zennio)
+  - name: Bajar
+    do: Activa la entrada Pc (pulsador bajar)
+    expect: El objeto «PERSIANA 1 SALON VENTANAL SUR-OESTE - SUBIR/BAJAR» recibe el valor de bajar (1
+      con la convención de Zennio)
+  - name: Parar durante el recorrido
+    do: Con la persiana en movimiento, vuelve a pulsar
+    expect: Sale una orden por «PERSIANA 1 SALON VENTANAL SUR-OESTE - PARAR/PASO» y el movimiento se detiene
+  - name: Realimentación de posición
+    do: En la simulación, pon el sensor «PERSIANA 1 SALON VENTANAL SUR-OESTE - ESTADO» a 100
+    expect: La entrada Pos del bloque recibe 100 % (persiana abajo del todo con la convención de Zennio)
+  - name: Criterio de aceptación
+    do: Compruébalo en la simulación
+    expect: Una nueva pulsación durante el recorrido detiene la persiana.
+  warnings: []
+- function: persiana_salon_se
+  name: Ventanal sur-este
+  room: Salón
+  device: Zennio MAXinBOX SHUTTER 4CH, canal 2
+  block:
+    type: sombreado_knx
+    title: Sombreado KNX
+    name: PERSIANA 2 SALON VENTANAL SUR-ESTE
+  external_inputs: *id001
+  objects:
+  - key: move
+    name: PERSIANA 2 SALON VENTANAL SUR-ESTE - SUBIR/BAJAR
+    space: Salón
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/4
+    dpt: '1.008'
+  - key: stop
+    name: PERSIANA 2 SALON VENTANAL SUR-ESTE - PARAR/PASO
+    space: Salón
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/5
+    dpt: '1.007'
+  - key: position
+    name: PERSIANA 2 SALON VENTANAL SUR-ESTE - POSICION
+    space: Salón
+    category: Persianas
+    role: actuator
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/6
+    dpt: '5.001'
+  - key: status_position
+    name: PERSIANA 2 SALON VENTANAL SUR-ESTE - ESTADO
+    space: Salón
+    category: Persianas
+    role: sensor
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/7
+    dpt: '5.001'
+  links:
+  - pin: Lo
+    direction: out
+    object: PERSIANA 2 SALON VENTANAL SUR-ESTE - SUBIR/BAJAR
+    address: 4/0/4
+  - pin: So
+    direction: out
+    object: PERSIANA 2 SALON VENTANAL SUR-ESTE - PARAR/PASO
+    address: 4/0/5
+  - pin: Pos
+    direction: out
+    object: PERSIANA 2 SALON VENTANAL SUR-ESTE - POSICION
+    address: 4/0/6
+  - pin: Pos
+    direction: in
+    object: PERSIANA 2 SALON VENTANAL SUR-ESTE - ESTADO
+    address: 4/0/7
+  steps:
+  - action: Crea los 4 objetos KNX de la tabla, con su dirección y su tipo
+    where: Pestaña KNX > Añadir Sensor KNX/EIB y Añadir Actuador KNX/EIB
+    verified: true
+  - action: Añade el bloque «Sombreado KNX» y llámalo «PERSIANA 2 SALON VENTANAL SUR-ESTE»
+    where: Pestaña Bloques de funciones > Sombreado
+    verified: true
+  - action: Enlaza los pines con los objetos según la tabla de enlaces
+    where: Página de programa de la estancia
+    verified: false
+  - action: 'Conecta las entradas del bloque a tus pulsadores: Po (pulsador subir), Pc (pulsador bajar)'
+    where: Página de programa de la estancia
+    verified: false
+  - action: Asigna el espacio «Salón» y la categoría «Persianas» a los objetos y al bloque
+    where: Propiedades de cada elemento
+    verified: false
+  - action: Prueba los casos de la tabla antes de cargar nada al Miniserver
+    where: Pestaña Simulación
+    verified: true
+  tests:
+  - name: Subir
+    do: Activa la entrada Po (pulsador subir)
+    expect: El objeto «PERSIANA 2 SALON VENTANAL SUR-ESTE - SUBIR/BAJAR» recibe el valor de subir (0 con
+      la convención de Zennio)
+  - name: Bajar
+    do: Activa la entrada Pc (pulsador bajar)
+    expect: El objeto «PERSIANA 2 SALON VENTANAL SUR-ESTE - SUBIR/BAJAR» recibe el valor de bajar (1 con
+      la convención de Zennio)
+  - name: Parar durante el recorrido
+    do: Con la persiana en movimiento, vuelve a pulsar
+    expect: Sale una orden por «PERSIANA 2 SALON VENTANAL SUR-ESTE - PARAR/PASO» y el movimiento se detiene
+  - name: Realimentación de posición
+    do: En la simulación, pon el sensor «PERSIANA 2 SALON VENTANAL SUR-ESTE - ESTADO» a 100
+    expect: La entrada Pos del bloque recibe 100 % (persiana abajo del todo con la convención de Zennio)
+  warnings: []
+- function: persiana_estudio
+  name: Ventana
+  room: Estudio
+  device: Zennio MAXinBOX SHUTTER 4CH, canal 3
+  block:
+    type: sombreado_knx
+    title: Sombreado KNX
+    name: PERSIANA 3 ESTUDIO VENTANA
+  external_inputs: *id001
+  objects:
+  - key: move
+    name: PERSIANA 3 ESTUDIO VENTANA - SUBIR/BAJAR
+    space: Estudio
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/8
+    dpt: '1.008'
+  - key: stop
+    name: PERSIANA 3 ESTUDIO VENTANA - PARAR/PASO
+    space: Estudio
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/9
+    dpt: '1.007'
+  - key: position
+    name: PERSIANA 3 ESTUDIO VENTANA - POSICION
+    space: Estudio
+    category: Persianas
+    role: actuator
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/10
+    dpt: '5.001'
+  - key: status_position
+    name: PERSIANA 3 ESTUDIO VENTANA - ESTADO
+    space: Estudio
+    category: Persianas
+    role: sensor
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/11
+    dpt: '5.001'
+  links:
+  - pin: Lo
+    direction: out
+    object: PERSIANA 3 ESTUDIO VENTANA - SUBIR/BAJAR
+    address: 4/0/8
+  - pin: So
+    direction: out
+    object: PERSIANA 3 ESTUDIO VENTANA - PARAR/PASO
+    address: 4/0/9
+  - pin: Pos
+    direction: out
+    object: PERSIANA 3 ESTUDIO VENTANA - POSICION
+    address: 4/0/10
+  - pin: Pos
+    direction: in
+    object: PERSIANA 3 ESTUDIO VENTANA - ESTADO
+    address: 4/0/11
+  steps:
+  - action: Crea los 4 objetos KNX de la tabla, con su dirección y su tipo
+    where: Pestaña KNX > Añadir Sensor KNX/EIB y Añadir Actuador KNX/EIB
+    verified: true
+  - action: Añade el bloque «Sombreado KNX» y llámalo «PERSIANA 3 ESTUDIO VENTANA»
+    where: Pestaña Bloques de funciones > Sombreado
+    verified: true
+  - action: Enlaza los pines con los objetos según la tabla de enlaces
+    where: Página de programa de la estancia
+    verified: false
+  - action: 'Conecta las entradas del bloque a tus pulsadores: Po (pulsador subir), Pc (pulsador bajar)'
+    where: Página de programa de la estancia
+    verified: false
+  - action: Asigna el espacio «Estudio» y la categoría «Persianas» a los objetos y al bloque
+    where: Propiedades de cada elemento
+    verified: false
+  - action: Prueba los casos de la tabla antes de cargar nada al Miniserver
+    where: Pestaña Simulación
+    verified: true
+  tests:
+  - name: Subir
+    do: Activa la entrada Po (pulsador subir)
+    expect: El objeto «PERSIANA 3 ESTUDIO VENTANA - SUBIR/BAJAR» recibe el valor de subir (0 con la convención
+      de Zennio)
+  - name: Bajar
+    do: Activa la entrada Pc (pulsador bajar)
+    expect: El objeto «PERSIANA 3 ESTUDIO VENTANA - SUBIR/BAJAR» recibe el valor de bajar (1 con la convención
+      de Zennio)
+  - name: Parar durante el recorrido
+    do: Con la persiana en movimiento, vuelve a pulsar
+    expect: Sale una orden por «PERSIANA 3 ESTUDIO VENTANA - PARAR/PASO» y el movimiento se detiene
+  - name: Realimentación de posición
+    do: En la simulación, pon el sensor «PERSIANA 3 ESTUDIO VENTANA - ESTADO» a 100
+    expect: La entrada Pos del bloque recibe 100 % (persiana abajo del todo con la convención de Zennio)
+  warnings: []
+- function: persiana_dormitorio
+  name: Ventana
+  room: Dormitorio principal
+  device: Zennio MAXinBOX SHUTTER 4CH, canal 4
+  block:
+    type: sombreado_knx
+    title: Sombreado KNX
+    name: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA
+  external_inputs: *id001
+  objects:
+  - key: move
+    name: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - SUBIR/BAJAR
+    space: Dormitorio principal
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/12
+    dpt: '1.008'
+  - key: stop
+    name: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - PARAR/PASO
+    space: Dormitorio principal
+    category: Persianas
+    role: actuator
+    loxone_type: Interruptor EIS1 (DPT1)
+    type_verified: false
+    address: 4/0/13
+    dpt: '1.007'
+  - key: position
+    name: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - POSICION
+    space: Dormitorio principal
+    category: Persianas
+    role: actuator
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/14
+    dpt: '5.001'
+  - key: status_position
+    name: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - ESTADO
+    space: Dormitorio principal
+    category: Persianas
+    role: sensor
+    loxone_type: Dimmer/Posición EIS6 (DPT5)
+    type_verified: true
+    address: 4/0/15
+    dpt: '5.001'
+  links:
+  - pin: Lo
+    direction: out
+    object: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - SUBIR/BAJAR
+    address: 4/0/12
+  - pin: So
+    direction: out
+    object: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - PARAR/PASO
+    address: 4/0/13
+  - pin: Pos
+    direction: out
+    object: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - POSICION
+    address: 4/0/14
+  - pin: Pos
+    direction: in
+    object: PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - ESTADO
+    address: 4/0/15
+  steps:
+  - action: Crea los 4 objetos KNX de la tabla, con su dirección y su tipo
+    where: Pestaña KNX > Añadir Sensor KNX/EIB y Añadir Actuador KNX/EIB
+    verified: true
+  - action: Añade el bloque «Sombreado KNX» y llámalo «PERSIANA 4 DORMITORIO PRINCIPAL VENTANA»
+    where: Pestaña Bloques de funciones > Sombreado
+    verified: true
+  - action: Enlaza los pines con los objetos según la tabla de enlaces
+    where: Página de programa de la estancia
+    verified: false
+  - action: 'Conecta las entradas del bloque a tus pulsadores: Po (pulsador subir), Pc (pulsador bajar)'
+    where: Página de programa de la estancia
+    verified: false
+  - action: Asigna el espacio «Dormitorio principal» y la categoría «Persianas» a los objetos y al bloque
+    where: Propiedades de cada elemento
+    verified: false
+  - action: Prueba los casos de la tabla antes de cargar nada al Miniserver
+    where: Pestaña Simulación
+    verified: true
+  tests:
+  - name: Subir
+    do: Activa la entrada Po (pulsador subir)
+    expect: El objeto «PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - SUBIR/BAJAR» recibe el valor de subir
+      (0 con la convención de Zennio)
+  - name: Bajar
+    do: Activa la entrada Pc (pulsador bajar)
+    expect: El objeto «PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - SUBIR/BAJAR» recibe el valor de bajar
+      (1 con la convención de Zennio)
+  - name: Parar durante el recorrido
+    do: Con la persiana en movimiento, vuelve a pulsar
+    expect: Sale una orden por «PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - PARAR/PASO» y el movimiento
+      se detiene
+  - name: Realimentación de posición
+    do: En la simulación, pon el sensor «PERSIANA 4 DORMITORIO PRINCIPAL VENTANA - ESTADO» a 100
+    expect: La entrada Pos del bloque recibe 100 % (persiana abajo del todo con la convención de Zennio)
+  warnings: []
+unsupported: []

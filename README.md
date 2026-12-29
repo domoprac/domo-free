@@ -24,6 +24,21 @@ Domo-free busca **la mejor solución con lo que la persona ya tiene**, sin empez
 
 Las líneas 1 y 2 se exploran primero con **pruebas básicas** para medir los límites reales de cada sistema antes de prometer nada.
 
+### Línea 3 · Asistente local que entiende el bus
+
+La IA lee los telegramas del bus KNX (solo lectura) y, junto al listado de direcciones de grupo exportado de ETS, propone enlaces: qué actuador responde a qué pulsador, cuál es su estado y qué tipo de dato usa. Sobre ese modelo se pueden lanzar escenas y órdenes de voz en local.
+
+Un prototipo con pantalla permitirá crear estancias, controles y direcciones propias. Se construye con hardware común (Raspberry Pi) y la pantalla será un producto comercial a elegir más adelante, con tres criterios: que se pueda comprar, que esté documentado y que funcione con la Pi.
+
+**Alcance:** es un prototipo de investigación, no un producto comercial.
+
+**Límites que conviene saber:**
+
+- Un telegrama no lleva nombre, estancia ni tipo de dato. Sin el listado de ETS, las propuestas son hipótesis con un nivel de confianza.
+- En dispositivos S-mode las direcciones de grupo se asignan con ETS, o reescribiendo sus tablas por el bus (línea 1) (por verificar). El modo E asigna direcciones automáticamente, pero solo a dispositivos E-mode. [Más información](https://support.knx.org/hc/en-us/articles/360000160020-Programming-modes).
+- La IA no escribe en el bus por su cuenta: primero lectura, después una línea de pruebas, y siempre con confirmación humana.
+- Los registros de telegramas son datos de la instalación y se quedan en local.
+
 ## Principios
 
 1. **Con lo que la persona tiene.** Parte del actuador y del Miniserver que ya existen, no de un catálogo ajeno.

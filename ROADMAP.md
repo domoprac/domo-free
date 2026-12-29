@@ -28,3 +28,25 @@ Cada fase termina con una revisión antes de pasar a la siguiente.
 | 5 | Aplicación sobre sistemas reales: bus KNX con Calimero y MCP existentes, siempre con simulación y revisión previas | Pendiente |
 | 6 | `knx-free`: actualizar dispositivos al cambiar el programa de aplicación (informe de equivalencias y, después, fichero para una copia del proyecto) | Pendiente |
 | 7 | `knx-free`: servidor MCP y agente local con IA abierta para mantener la instalación del cliente (actualizaciones, avisos de hardware) | Pendiente |
+
+## Línea 3 · Asistente local (propuesta)
+
+Plataforma de referencia: Raspberry Pi 4 como cerebro, conectada por tunneling IP en solo lectura; Raspberry Pi 3 para la interfaz del prototipo.
+
+| Etapa | Objetivo | Criterio de «hecho» |
+|---|---|---|
+| L3.0 | Lector y descodificador de telegramas | Reproduce un diagnóstico real sin ayuda manual |
+| L3.1 | Modelo de estancias y controles desde ETS, con DPT | Una instalación ficticia se entiende de punta a punta |
+| L3.2 | Escenas y voz local, en línea de pruebas | Escena de 3 persianas lanzada por voz |
+| L3.3 | Prototipo con pantalla (Pi 3 + Pi 4) | Crea y exporta 5 direcciones nuevas |
+| L3.4 | Estudio del modo E como controlador | Decisión escrita: sí o no, y por qué |
+| L3.5 | S-mode sin ETS | Depende de la línea 1 |
+| L3.6 (opcional) | Transferencia del MCP a un fabricante | Solo si pasan L3.0–L3.4; incluye revisar la licencia |
+
+Decisiones abiertas:
+
+- Voz local: reutilizar la integración KNX de Home Assistant o construir una propia.
+- Modelo: API durante el desarrollo, solo con datos ficticios o anonimizados; los telegramas reales no salen de local.
+- Licencia: la pila KNX abierta habitual es GPL-3.0; decidirlo antes de que haya mucho código.
+
+Referencias: [pila KNX abierta](https://github.com/OpenKNX/knx) · [knxd](https://github.com/knxd/knxd) · [integración KNX de Home Assistant](https://www.home-assistant.io/integrations/knx)
